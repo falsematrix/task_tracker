@@ -6,3 +6,4 @@ def main():
     parser.add_argument("command")
     args = parser.parse_args()
     print(args.command)
+    print(args.command)
