@@ -1,5 +1,6 @@
-from pathlib import Path
+import json
 import argparse
+from pathlib import Path
 
 
 def main():
@@ -9,4 +10,11 @@ def main():
     print(args.command)
 
     file_path = Path(__file__).parent / "tasks.json"
-    open(file_path, "w")
+
+    if not file_path.exists(): 
+        with open(file_path, "w") as f:
+            json.dump("tasks", f)
+
+    with open(file_path, "r") as f:
+        tasks = json.load(f)
+    print(tasks)
